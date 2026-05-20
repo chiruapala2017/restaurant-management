@@ -1,0 +1,26 @@
+meta {
+  name: Create Menu Item - Zero Price (400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/menu
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Garlic Bread",
+    "description": "Toasted sourdough with herb garlic butter",
+    "price": 0.00,
+    "currency": "AUD",
+    "category": "STARTER",
+    "isAvailable": true
+  }
+}

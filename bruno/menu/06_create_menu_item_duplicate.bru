@@ -1,0 +1,26 @@
+meta {
+  name: Create Menu Item - Duplicate Name (409)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/menu
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Butter Chicken",
+    "description": "Another butter chicken attempt",
+    "price": 18.50,
+    "currency": "AUD",
+    "category": "MAIN_COURSE",
+    "isAvailable": true
+  }
+}

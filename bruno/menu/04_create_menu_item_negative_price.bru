@@ -1,0 +1,26 @@
+meta {
+  name: Create Menu Item - Negative Price (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/menu
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Spring Rolls",
+    "description": "Crispy vegetable spring rolls",
+    "price": -5.00,
+    "currency": "AUD",
+    "category": "STARTER",
+    "isAvailable": true
+  }
+}

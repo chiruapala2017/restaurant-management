@@ -1,0 +1,25 @@
+meta {
+  name: Create Menu Item - Blank Name (400)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/menu
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "",
+    "price": 12.00,
+    "currency": "AUD",
+    "category": "STARTER",
+    "isAvailable": true
+  }
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Create Menu Item - Success (201)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/menu
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Paneer Tikka",
+    "description": "Grilled cottage cheese marinated in spiced yoghurt",
+    "price": 16.50,
+    "currency": "AUD",
+    "category": "STARTER",
+    "isAvailable": true
+  }
+}
