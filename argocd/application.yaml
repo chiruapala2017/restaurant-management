@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/chiruapala2017/restaurant-management
-    targetRevision: HEAD
+    targetRevision: feature/SCRUM-8-helm-argocd-deployment
     path: helm/restaurant-app
   destination:
     server: https://kubernetes.default.svc

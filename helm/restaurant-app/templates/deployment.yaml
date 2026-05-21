@@ -61,14 +61,14 @@ spec:
                   key: db.password
           livenessProbe:
             httpGet:
-              path: /actuator/health
+              path: /api/v1/menu
               port: 8080
             initialDelaySeconds: 60
             periodSeconds: 30
             failureThreshold: 3
           readinessProbe:
             httpGet:
-              path: /actuator/ready
+              path: /api/v1/menu
               port: 8080
             initialDelaySeconds: 30
             periodSeconds: 10
