@@ -59,18 +59,22 @@ spec:
                 secretKeyRef:
                   name: restaurant-app-secret
                   key: db.password
+          startupProbe:
+            httpGet:
+              path: /api/v1/menu
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /api/v1/menu
               port: 8080
-            initialDelaySeconds: 60
             periodSeconds: 30
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /api/v1/menu
               port: 8080
-            initialDelaySeconds: 30
             periodSeconds: 10
           resources:
             limits:
