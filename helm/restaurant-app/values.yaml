@@ -1,0 +1,38 @@
+replicaCount: 1
+
+image:
+  repository: restaurant-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+database:
+  host: postgres-service
+  port: 5432
+  name: restaurant_db
+  username: postgres
+  password: secret
+
+spring:
+  profile: dev
+
+ingress:
+  enabled: false
+  host: restaurant-app.local
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  cpuThreshold: 70

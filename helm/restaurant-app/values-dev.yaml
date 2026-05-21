@@ -1,0 +1,13 @@
+replicaCount: 1
+
+image:
+  tag: latest
+
+spring:
+  profile: dev
+
+ingress:
+  enabled: false
+
+autoscaling:
+  enabled: false
