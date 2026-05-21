@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: restaurant-app-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "restaurant-app.labels" . | nindent 4 }}
+data:
+  db.host: {{ .Values.database.host | quote }}
+  db.port: {{ .Values.database.port | quote }}
+  db.name: {{ .Values.database.name | quote }}
+  server.port: "8080"
+  spring.profile: {{ .Values.spring.profile | quote }}

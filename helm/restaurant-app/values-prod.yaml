@@ -1,0 +1,17 @@
+replicaCount: 2
+
+image:
+  tag: stable
+
+spring:
+  profile: prod
+
+ingress:
+  enabled: true
+  host: restaurant-app.prod.local
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  cpuThreshold: 70
